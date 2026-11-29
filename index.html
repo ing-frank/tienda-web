@@ -48,53 +48,76 @@
         <section id="productos" class="seccion seccion-clara">
             <div class="contenedor">
                 <h2>Productos destacados</h2>
-                <p class="subtitulo">Precios en pesos dominicanos (RD$), ITBIS incluido.</p>
+                <p class="subtitulo">Precios en pesos dominicanos (RD$), ITBIS incluido. La disponibilidad es de ejemplo.</p>
                 <div class="tabla-envoltura">
-                    <table class="tabla-productos">
+                    <table class="tabla-productos" id="tabla-catalogo">
                         <caption>Selección de la temporada</caption>
                         <thead>
                             <tr>
                                 <th>Producto</th>
                                 <th>Descripción</th>
                                 <th>Precio</th>
+                                <th>Disponible</th>
+                                <th>Cantidad</th>
+                                <th>Acción</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
+                            <tr data-id="1" data-precio="1850" data-stock="10">
                                 <td>Vestido Malecón</td>
                                 <td>Vestido largo de lino con tirantes ajustables. Tallas S a XL.</td>
                                 <td class="precio">RD$ 1,850</td>
+                                <td class="disponible">10</td>
+                                <td><input type="number" class="campo-cantidad" value="1" min="1" aria-label="Cantidad de Vestido Malecón"></td>
+                                <td><button type="button" class="btn-tabla agregar">Agregar</button></td>
                             </tr>
-                            <tr>
+                            <tr data-id="2" data-precio="1450" data-stock="12">
                                 <td>Camisa Guayabera Clásica</td>
                                 <td>Guayabera de algodón manga corta, blanca o azul cielo.</td>
                                 <td class="precio">RD$ 1,450</td>
+                                <td class="disponible">12</td>
+                                <td><input type="number" class="campo-cantidad" value="1" min="1" aria-label="Cantidad de Camisa Guayabera Clásica"></td>
+                                <td><button type="button" class="btn-tabla agregar">Agregar</button></td>
                             </tr>
-                            <tr>
+                            <tr data-id="3" data-precio="1600" data-stock="8">
                                 <td>Pantalón Cargo Urbano</td>
                                 <td>Pantalón de gabardina con seis bolsillos, color caqui.</td>
                                 <td class="precio">RD$ 1,600</td>
+                                <td class="disponible">8</td>
+                                <td><input type="number" class="campo-cantidad" value="1" min="1" aria-label="Cantidad de Pantalón Cargo Urbano"></td>
+                                <td><button type="button" class="btn-tabla agregar">Agregar</button></td>
                             </tr>
-                            <tr>
+                            <tr data-id="4" data-precio="990" data-stock="15">
                                 <td>Sandalias Arena</td>
                                 <td>Sandalias de cuero sintético con suela antideslizante.</td>
                                 <td class="precio">RD$ 990</td>
+                                <td class="disponible">15</td>
+                                <td><input type="number" class="campo-cantidad" value="1" min="1" aria-label="Cantidad de Sandalias Arena"></td>
+                                <td><button type="button" class="btn-tabla agregar">Agregar</button></td>
                             </tr>
-                            <tr>
+                            <tr data-id="5" data-precio="1250" data-stock="6">
                                 <td>Bolso Tejido Bávaro</td>
                                 <td>Bolso de palma tejida a mano con forro interior y cierre.</td>
                                 <td class="precio">RD$ 1,250</td>
+                                <td class="disponible">6</td>
+                                <td><input type="number" class="campo-cantidad" value="1" min="1" aria-label="Cantidad de Bolso Tejido Bávaro"></td>
+                                <td><button type="button" class="btn-tabla agregar">Agregar</button></td>
                             </tr>
-                            <tr>
+                            <tr data-id="6" data-precio="750" data-stock="20">
                                 <td>Gafas de Sol Coral</td>
                                 <td>Gafas con protección UV400 y montura liviana.</td>
                                 <td class="precio">RD$ 750</td>
+                                <td class="disponible">20</td>
+                                <td><input type="number" class="campo-cantidad" value="1" min="1" aria-label="Cantidad de Gafas de Sol Coral"></td>
+                                <td><button type="button" class="btn-tabla agregar">Agregar</button></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
+                <p id="mensaje-catalogo" class="mensaje" role="status"></p>
             </div>
         </section>
+        
 <!-- =====  METODO DE FACTURA · Hecho por: Javes Castillo Ortiz (LR-2025-03138) ===== -->
         <!-- ===== FACTURACIÓN ===== -->
 <section id="factura" class="seccion seccion-clara">

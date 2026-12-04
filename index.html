@@ -118,168 +118,72 @@
             </div>
         </section>
         
-<!-- =====  METODO DE FACTURA · Hecho por: Javes Castillo Ortiz (LR-2025-03138) ===== -->
-        <!-- ===== FACTURACIÓN ===== -->
-<section id="factura" class="seccion seccion-clara">
-    <div class="contenedor">
-        <h2>Generar factura</h2>
-        <p class="subtitulo">Prepara e imprime la factura de tu compra.</p>
+<!-- ===== 6. FORMULARIO DEL COMPRADOR · Basado en la parte de Javes Castillo Ortiz (LR-2025-03138) ===== -->
+        <section id="pedido" class="seccion seccion-clara">
+            <div class="contenedor">
+                <h2>Datos del comprador</h2>
+                <p class="subtitulo">Completa tus datos para generar el resumen de tu pedido.</p>
 
-        <div class="factura-panel">
-            <h3>Datos del cliente</h3>
+                <div class="factura-panel">
+                    <form id="formulario-pedido" novalidate>
+                        <label for="cliente">Nombre completo *</label>
+                        <input type="text" id="cliente" placeholder="Ej.: María Pérez">
+                        <span class="error" id="error-cliente"></span>
 
-            <label for="cliente">Nombre del cliente:</label>
-            <input type="text" id="cliente" placeholder="Nombre del cliente">
+                        <label for="contacto">Teléfono o correo electrónico *</label>
+                        <input type="text" id="contacto" placeholder="829-555-1234 o correo@ejemplo.com">
+                        <span class="error" id="error-contacto"></span>
 
-            <label for="producto">Seleccionar producto:</label>
-            <select id="producto">
-                <option value="Vestido Malecón" data-precio="1850">Vestido Malecón - RD$ 1,850</option>
-                <option value="Camisa Guayabera Clásica" data-precio="1450">Camisa Guayabera Clásica - RD$ 1,450</option>
-                <option value="Pantalón Cargo Urbano" data-precio="1600">Pantalón Cargo Urbano - RD$ 1,600</option>
-                <option value="Sandalias Arena" data-precio="990">Sandalias Arena - RD$ 990</option>
-                <option value="Bolso Tejido Bávaro" data-precio="1250">Bolso Tejido Bávaro - RD$ 1,250</option>
-                <option value="Gafas de Sol Coral" data-precio="750">Gafas de Sol Coral - RD$ 750</option>
-            </select>
+                        <label class="check-estudiante">
+                            <input type="checkbox" id="estudiante">
+                            Soy estudiante universitario (20 % de descuento con carné)
+                        </label>
 
-            <label for="cantidad">Cantidad:</label>
-            <input type="number" id="cantidad" min="1" value="1">
-
-            <button type="button" class="boton" onclick="agregarProducto()">
-                Agregar producto
-            </button>
-
-            <div id="documento-factura">
-                <h3>Nuevo <span>Mundo</span></h3>
-                <p>Factura de compra</p>
-                <p>Fecha: <span id="fecha"></span></p>
-                <p>Cliente: <span id="nombre-cliente">No especificado</span></p>
-
-                <div class="tabla-envoltura">
-                    <table class="tabla-productos">
-                        <thead>
-                            <tr>
-                                <th>Producto</th>
-                                <th>Precio</th>
-                                <th>Cantidad</th>
-                                <th>Subtotal</th>
-                                <th class="no-imprimir">Acción</th>
-                            </tr>
-                        </thead>
-                        <tbody id="detalle-factura">
-                            <tr>
-                                <td colspan="5">No hay productos agregados.</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                        <button type="submit">Generar resumen del pedido</button>
+                    </form>
+                    <p class="nota">Simulación académica: no se procesan pagos ni se envían pedidos reales. No escribas contraseñas ni datos bancarios.</p>
                 </div>
-
-                <h3 class="total-factura">
-                    Total: <span id="total">RD$ 0.00</span>
-                </h3>
-
-                <p>¡Gracias por comprar en Nuevo Mundo!</p>
             </div>
+        </section>
 
-            <button type="button" class="boton" onclick="imprimirFactura()">
-                Imprimir factura
-            </button>
-        </div>
-    </div>
-</section>
-<script>
-    const productosFactura = [];
+        <!-- ===== 7. RESUMEN DEL PEDIDO (se muestra después de validar) · Basado en la factura de Javes ===== -->
+        <section id="resumen" class="seccion" hidden>
+            <div class="contenedor">
+                <h2>Resumen del pedido</h2>
+                <div class="factura-panel">
+                    <div id="documento-factura">
+                        <h3>Nuevo <span>Mundo</span></h3>
+                        <p>Resumen de compra (simulación, no es una factura real)</p>
+                        <p>Fecha: <span id="fecha"></span></p>
+                        <p>Cliente: <span id="nombre-cliente"></span></p>
+                        <p>Contacto: <span id="contacto-cliente"></span></p>
 
-    function formatoRD(valor) {
-        return "RD$ " + valor.toLocaleString("es-DO", {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        });
-    }
+                        <div class="tabla-envoltura">
+                            <table class="tabla-productos">
+                                <thead>
+                                    <tr>
+                                        <th>Producto</th>
+                                        <th>Precio</th>
+                                        <th>Cantidad</th>
+                                        <th>Subtotal</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="detalle-factura"></tbody>
+                            </table>
+                        </div>
 
-    function agregarProducto() {
-        const selector = document.getElementById("producto");
-        const opcion = selector.options[selector.selectedIndex];
-        const cantidad = Number(document.getElementById("cantidad").value);
+                        <p>Subtotal: <strong id="res-subtotal"></strong></p>
+                        <p id="res-linea-descuento">Descuento estudiantil (20 %): <strong id="res-descuento"></strong></p>
+                        <p id="res-envio"></p>
+                        <h3 class="total-factura">Total: <span id="total"></span></h3>
 
-        if (!Number.isInteger(cantidad) || cantidad < 1) {
-            alert("Introduce una cantidad válida.");
-            return;
-        }
+                        <p>¡Gracias por comprar en Nuevo Mundo! Este pedido es una simulación y no ha sido enviado ni confirmado.</p>
+                    </div>
 
-        productosFactura.push({
-            nombre: opcion.value,
-            precio: Number(opcion.dataset.precio),
-            cantidad: cantidad
-        });
-
-        actualizarFactura();
-    }
-
-    function actualizarFactura() {
-        const detalle = document.getElementById("detalle-factura");
-        const cliente = document.getElementById("cliente").value;
-        let total = 0;
-
-        document.getElementById("nombre-cliente").textContent =
-            cliente || "No especificado";
-
-        detalle.innerHTML = "";
-
-        productosFactura.forEach((producto, indice) => {
-            const subtotal = producto.precio * producto.cantidad;
-            total += subtotal;
-
-            detalle.innerHTML += `
-                <tr>
-                    <td>${producto.nombre}</td>
-                    <td>${formatoRD(producto.precio)}</td>
-                    <td>${producto.cantidad}</td>
-                    <td>${formatoRD(subtotal)}</td>
-                    <td class="no-imprimir">
-                        <button type="button" onclick="quitarProducto(${indice})">
-                            Quitar
-                        </button>
-                    </td>
-                </tr>
-            `;
-        });
-
-        if (productosFactura.length === 0) {
-            detalle.innerHTML = `
-                <tr>
-                    <td colspan="5">No hay productos agregados.</td>
-                </tr>
-            `;
-        }
-
-        document.getElementById("total").textContent = formatoRD(total);
-    }
-
-    function quitarProducto(indice) {
-        productosFactura.splice(indice, 1);
-        actualizarFactura();
-    }
-
-    function imprimirFactura() {
-        if (productosFactura.length === 0) {
-            alert("Agrega al menos un producto.");
-            return;
-        }
-
-        if (!document.getElementById("cliente").value.trim()) {
-            alert("Escribe el nombre del cliente.");
-            return;
-        }
-
-        window.print();
-    }
-
-    document.getElementById("cliente").addEventListener("input", actualizarFactura);
-
-    document.getElementById("fecha").textContent =
-        new Date().toLocaleDateString("es-DO");
-</script>
-
-</main>
+                    <button type="button" id="btn-imprimir" class="no-imprimir">Imprimir resumen</button>
+                </div>
+            </div>
+        </section>
+        </main>
 </body>
 </html>

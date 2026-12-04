@@ -43,7 +43,30 @@
             </div>
         </section>
 
-        e<td class="disponible">10</td>
+         <!-- ===== 4. TABLA DE PRODUCTOS (catálogo) · Hecho por: Brainerd David Schals Frías (LR-2025-02699) ===== -->
+        <section id="productos" class="seccion seccion-clara">
+            <div class="contenedor">
+                <h2>Productos destacados</h2>
+                <p class="subtitulo">Precios en pesos dominicanos (RD$), ITBIS incluido. La disponibilidad es de ejemplo.</p>
+                <div class="tabla-envoltura">
+                    <table class="tabla-productos" id="tabla-catalogo">
+                        <caption>Selección de la temporada</caption>
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Descripción</th>
+                                <th>Precio</th>
+                                <th>Disponible</th>
+                                <th>Cantidad</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr data-id="1" data-precio="1850" data-stock="10">
+                                <td>Vestido Malecón</td>
+                                <td>Vestido largo de lino con tirantes ajustables. Tallas S a XL.</td>
+                                <td class="precio">RD$ 1,850</td>
+                                <td class="disponible">10</td>
                                 <td><input type="number" class="campo-cantidad" value="1" min="1" aria-label="Cantidad de Vestido Malecón"></td>
                                 <td><button type="button" class="btn-tabla agregar">Agregar</button></td>
                             </tr>
@@ -91,6 +114,41 @@
                     </table>
                 </div>
                 <p id="mensaje-catalogo" class="mensaje" role="status"></p>
+            </div>
+        </section>
+
+        <!-- ===== 5. CARRITO DE COMPRAS ===== -->
+        <section id="carrito" class="seccion">
+            <div class="contenedor">
+                <h2>Mi carrito</h2>
+                <p class="subtitulo">Modifica las cantidades o quita productos antes de generar tu pedido.</p>
+
+                <div class="factura-panel">
+                    <p id="carrito-vacio">Tu carrito está vacío. Agrega productos desde el catálogo.</p>
+
+                    <div class="tabla-envoltura">
+                        <table class="tabla-productos" id="tabla-carrito" hidden>
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th>Precio</th>
+                                    <th>Cantidad</th>
+                                    <th>Subtotal</th>
+                                    <th>Quitar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cuerpo-carrito"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="totales">
+                        <p>Subtotal: <strong id="total-subtotal">RD$ 0.00</strong></p>
+                        <p>Total general: <strong id="total-general">RD$ 0.00</strong></p>
+                    </div>
+
+                    <button type="button" id="btn-vaciar">Vaciar carrito</button>
+                    <p id="mensaje-carrito" class="mensaje" role="status"></p>
+                </div>
             </div>
         </section>
         

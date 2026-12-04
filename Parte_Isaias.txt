@@ -1,13 +1,13 @@
-w (LR-2024-01093) ===== -->
+Isaías Marchart Sosa (LR-2024-01093) ===== -->
         <section id="promociones" class="seccion">
             <div class="contenedor">
-                <h2>Promsociones especiales</h2>
-                <p class="subtitulo"wálidas hasta el 31 de diciembre de 2026.</p>
+                <h2>Promociones especiales</h2>
+                <p class="subtitulo">Promociones válidas hasta el 31 de diciembre de 2026.</p>
                 <div class="promos">
                     <article class="promo promo-destacada">
                         <p class="promo-numero">2x1</p>
                         <h3>Martes de camisas</h3>
-                        <p>Todos los martes, lleva dos camisas o blusas y paga solo una.</p>
+                        <p>Todos los martes, lleva dos camisas o blusas y paga solo una (en tienda).</p>
                     </article>
                     <article class="promo">
                         <p class="promo-numero">20%</p>
@@ -28,10 +28,10 @@ w (LR-2024-01093) ===== -->
                 </div>
             </div>
         </section>
-========== FIN DE PROMOCIONES ==========
 
-========== CÓDIGO: PIE DE PÁGINA (copia desde la línea de abajo) ==========
-    <!-- ===== 6. PIE DE PÁGINA · Hecho por: Isaías Marchart Sosa (LR-2024-01093) ===== -->
+    </main>
+
+    <!-- ===== 9. PIE DE PÁGINA · Hecho por: Isaías Marchart Sosa (LR-2024-01093) ===== -->
     <footer id="contacto" class="pie">
         <div class="contenedor pie-contenido">
             <div>
@@ -53,10 +53,10 @@ w (LR-2024-01093) ===== -->
                 </ul>
             </div>
         </div>
-        <p class="copy">&copy; 2026 Nuevo Mundo. Tienda ficticia creada para la asignatura Programación de Aplicaciones Web I · UFHEC.<br>Integrantes: Frank Alberto Sherivé · Ismael Mercedes Castillo · Brainerd David Schals Frías · Isaías Marchart Sosa</p>
+        <p class="copy">&copy; 2026 Nuevo Mundo. Tienda ficticia creada para la asignatura Programación de Aplicaciones Web I · UFHEC.<br>Integrantes: Frank Alberto Sherivé · Ismael Mercedes Castillo · Brainerd David Schals Frías · Isaías Marchart Sosa · Javes Castillo Ortiz</p>
     </footer>
 
+    <!-- Archivo JavaScript externo -->
+    <script src="script.js"></script>
 </body>
 </html>
-========== FIN DE PIE DE PÁGINA ==========
-
